@@ -99,7 +99,15 @@ function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-accent" />
             </span>
-            Admissions Open 2025–26
+            Admissions Open{" "}
+            {new Date().getMonth() >= 2 ? new Date().getFullYear() : new Date().getFullYear() - 1}–
+            {String(
+              ((new Date().getMonth() >= 2
+                ? new Date().getFullYear()
+                : new Date().getFullYear() - 1) +
+                1) %
+                100,
+            ).padStart(2, "0")}{" "}
           </motion.div>
 
           <h1 className="font-serif text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.95] text-balance max-w-4xl">
@@ -208,7 +216,7 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.6 }}
-            className="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-2xl border border-brand-primary/5 flex items-center gap-4"
+            className="absolute -bottom-18 -left-6 bg-white p-5 rounded-2xl shadow-2xl border border-brand-primary/5 flex items-center gap-4"
           >
             <div className="font-serif text-4xl font-bold text-brand-accent">98%</div>
             <div className="text-[11px] font-bold uppercase leading-tight text-brand-muted">
